@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: cameras-stream-proxy
+
+server:
+  port: 8080
+  compression:
+    enabled: false
+  address: 0.0.0.0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+

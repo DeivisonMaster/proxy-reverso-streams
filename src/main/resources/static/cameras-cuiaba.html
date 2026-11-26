@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Câmeras ao vivo de Cuiabá</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #171717;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .camera-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .camera {
+            background: #252525;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .camera h3 {
+            margin: 0;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .camera video {
+            width: 100%;
+            display: block;
+            background: black;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+        }
+
+        @media (max-width: 1000px) {
+            .camera-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .camera-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Câmeras ao vivo de Cuiabá</h1>
+    <div id="cameraGrid" class="camera-grid"></div>
+
+    <script>
+
+        // URLs das transmissões
+        const cameras = [
+            {
+                nome: "Câmera 01 - Obra Leblon",
+                url: "/api/streams/obraleblon_postobr/index.m3u8"
+            },
+            {
+                nome: "Câmera 02",
+                url: "/api/streams/obraleblon_todimo/index.m3u8"
+            },
+            {
+                nome: "Câmera 03",
+                url: "/api/streams/brt_shoppingpantanal/index.m3u8"
+            },
+            {
+                nome: "Câmera 04",
+                url: "/api/streams/brt_ganhatempo/index.m3u8"
+            },
+            {
+                nome: "Câmera 05",
+                url: "/api/streams/brt_xvnovembro/index.m3u8"
+            },
+            {
+                nome: "Câmera 06",
+                url: "/api/streams/brt_porto/index.m3u8"
+            },
+            {
+                nome: "Câmera 07",
+                url: "/api/streams/brt_morrodaluz/index.m3u8"
+            },
+            {
+                nome: "Câmera 08",
+                url: "/api/streams/brt_femina/index.m3u8"
+            },
+            {
+                nome: "Câmera 09",
+                url: "/api/streams/portao1/index.m3u8"
+            },
+            {
+                nome: "Câmera 10",
+                url: "/api/streams/portao2/index.m3u8"
+            },
+            {
+                nome: "Câmera 11",
+                url: "/api/streams/portao3/index.m3u8"
+            },
+            {
+                nome: "Câmera 12",
+                url: "/api/streams/cot/index.m3u8"
+            },
+            {
+                nome: "Câmera 13",
+                url: "/api/streams/rio_juruena2/index.m3u8"
+            },
+            {
+                nome: "Câmera 14",
+                url: "/api/streams/rio_juruena1/index.m3u8"
+            },
+            {
+                nome: "Câmera 15",
+                url: "/api/streams/hospital2/index.m3u8"
+            },
+            {
+                nome: "Câmera 16",
+                url: "/api/streams/hospital/index.m3u8"
+            },
+            {
+                nome: "Câmera 17",
+                url: "/api/streams/ponte/index.m3u8"
+            },
+            {
+                nome: "Câmera 18",
+                url: "/api/streams/parquelago/index.m3u8"
+            },
+            {
+                nome: "Câmera 19",
+                url: "/api/streams/sinfra/index.m3u8"
+            }
+        ];
+        const cameraGrid = document.getElementById("cameraGrid");
+
+        cameras.forEach((camera, index) => {
+            console.log('Câmera:', camera, 'Indice: ', index)
+
+            // Criar container
+            const container = document.createElement("div");
+            container.className = "camera";
+
+            // Criar título
+            const titulo = document.createElement("h3");
+            titulo.textContent = camera.nome;
+
+            // Criar player
+            const video = document.createElement("video");
+            video.id = `video${index}`;
+            video.controls = true;
+            video.autoplay = false;
+            video.muted = false;
+            video.playsInline = true;
+
+            // Montar estrutura
+            container.appendChild(titulo);
+            container.appendChild(video);
+
+            cameraGrid.appendChild(container);
+
+            // Inicializar transmissão
+            if (Hls.isSupported()) {
+                const hls = new Hls();
+                hls.loadSource(camera.url);
+                hls.attachMedia(video);
+
+            } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+                video.src = camera.url;
+            } else {
+                console.error(
+                    `HLS não suportado para câmera ${index + 1}`
+                );
+            }
+        });
+    </script>
+</body>
+</html>
